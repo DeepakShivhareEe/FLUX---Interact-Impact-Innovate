@@ -68,6 +68,13 @@ const FLUX_EXPLICIT_SIGNALS = [
   /\bsatya\s+prakash\s+yadav\b/i,
   /\bsatvik\s+vats\b/i,
   /\bshwet\s+ketu\b/i,
+  /\bshivam\s+mishra\b/i,
+  /\byashasvi\s+sharma\b/i,
+  /\baviral\s+omar\b/i,
+  /\byashvardhan\s+ojha\b/i,
+  /\bshubham\s+rai\b/i,
+  /\baditya\s+gupta\b/i,
+  /\bkhushi\s+patel\b/i,
 ];
 
 const CLUB_CONTEXT_PATTERNS = [
@@ -76,7 +83,7 @@ const CLUB_CONTEXT_PATTERNS = [
   /\bbootcamps?\b/i,
   /\bworkshops?\b/i,
   /\bideation\b/i,
-  /\bhow\s+(can\s+i|to)\s+join\b/i,
+  /\bhow\s+(can\s+i|to|do\s+i)\s+join\b/i,
   /\binductions?\b/i,
   /\brecruitment\b/i,
   /\beligibility\b/i,
@@ -110,6 +117,7 @@ const CLUB_CONTEXT_PATTERNS = [
   /\bregistration\b/i,
   /\bresults?\b/i,
   /\bwinners?\b/i,
+  /\bwon\b/i,
   /\brunner\s?up\b/i,
   /\bleaderboard\b/i,
   /\bappreciation\b/i,
@@ -122,6 +130,13 @@ const CLUB_CONTEXT_PATTERNS = [
   /\btimings?\b/i,
   /\bprizes?\b/i,
   /\btroph(y|ies)\b/i,
+  /\btracks?\b/i,
+  /\bvenue\b/i,
+  /\b(entry\s+)?fees?\b/i,
+  /\bguidelines?\b/i,
+  /\brules?\b/i,
+  /\bfaqs?\b/i,
+  /\bcertificates?\b/i,
   /\bproblem\s+statements?\b/i,
   /\bproblem\s+bank\b/i,
   /\bopen\s+innovation\b/i,
@@ -160,12 +175,17 @@ const UNRELATED_TOPIC_PATTERNS = [
   /\b(homework|exam|test\s+paper)\b/i,
 ];
 
+const FOLLOWUP_PATTERNS = [
+  /\b(more|else|other|they|them|it|that|this|those|these|details|explain|elaborate)\b/i,
+  /^(when|where|who|how|what|why|which|is\s+it|was\s+it|are\s+there|tell\s+me)\b/i,
+];
+
 /**
  * Classifies a query. Semantics intentionally identical to
  * knowledge.ts#classifyQuery:
  *   GREETING | CLOSING | IDENTITY | OFF_TOPIC | FLUX_TOPIC
  */
-export function classifyQuery(query) {
+export function classifyQuery(query, hasPriorContext = false) {
   const q = String(query || "").toLowerCase().trim();
 
   if (!q) return CATEGORIES.IDENTITY;
@@ -181,6 +201,10 @@ export function classifyQuery(query) {
   if (hasFluxExplicit) return CATEGORIES.FLUX_TOPIC;
 
   if (CLUB_CONTEXT_PATTERNS.some((p) => p.test(q))) return CATEGORIES.FLUX_TOPIC;
+
+  if (hasPriorContext && (q.split(/\s+/).length <= 8 || FOLLOWUP_PATTERNS.some((p) => p.test(q)))) {
+    return CATEGORIES.FLUX_TOPIC;
+  }
 
   return CATEGORIES.OFF_TOPIC;
 }

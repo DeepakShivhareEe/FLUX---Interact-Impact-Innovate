@@ -130,7 +130,6 @@ export default function Navbar() {
       title: "ByteBrawl x Hacktoberfest",
       path: "/events/bytebrawl-hacktoberfest",
       desc: "Competitive coding showdown & open source",
-      isNew: true,
     },
     { title: "Ideathon", path: "/ideathon", desc: "Flagship innovation competition" },
     { title: "She Leads", path: "/she-leads", desc: "Women in tech leadership conclave" },
@@ -148,6 +147,7 @@ export default function Navbar() {
     { name: "Ideathon Conclave", path: "/ideathon" },
     { name: "She Leads Conclave", path: "/she-leads" },
     { name: "Photo Gallery", path: "/gallery" },
+    { name: "Archive", path: "/archive" },
     { name: "Contact & Join", path: "/contact" },
   ];
 
@@ -203,7 +203,7 @@ export default function Navbar() {
           </div>
 
           {/* Center Column: Floating Pill Navigation */}
-          <nav className={`pointer-events-auto hidden min-[701px]:flex items-center gap-1 sm:gap-1.5 h-[48px] sm:h-[52px] rounded-full px-4 sm:px-5 shadow-[0_8px_32px_rgba(0,0,0,0.5)] flex-none border transition-colors duration-150 ${
+          <nav className={`pointer-events-auto hidden min-[701px]:flex items-center gap-0.5 lg:gap-1.5 h-[48px] sm:h-[52px] rounded-full px-3 lg:px-5 shadow-[0_8px_32px_rgba(0,0,0,0.5)] flex-none border transition-colors duration-150 ${
             isNavbarLight
               ? "bg-white/90 backdrop-blur-xl border-black/15 text-black"
               : "bg-[#111111]/80 backdrop-blur-xl border-white/10 text-white"
@@ -211,7 +211,7 @@ export default function Navbar() {
             <Link
               to="/about"
               onClick={(e) => handleNavClick("/about", e)}
-              className={`px-3 py-1.5 text-xs uppercase tracking-wider transition-colors ${
+              className={`whitespace-nowrap px-2 lg:px-3 py-1.5 text-[11px] lg:text-xs uppercase tracking-wider transition-colors ${
                 isNavbarLight
                   ? location.pathname === "/about" ? "text-black font-semibold" : "text-neutral-600 hover:text-black"
                   : location.pathname === "/about" ? "text-white font-medium" : "text-[#9a9a9a] hover:text-white"
@@ -229,7 +229,7 @@ export default function Navbar() {
               <Link
                 to="/events"
                 onClick={(e) => handleNavClick("/events", e)}
-                className={`px-3 py-1.5 text-xs uppercase tracking-wider flex items-center gap-1 transition-colors ${
+                className={`whitespace-nowrap px-2 lg:px-3 py-1.5 text-[11px] lg:text-xs uppercase tracking-wider flex items-center gap-1 transition-colors ${
                   isNavbarLight
                     ? location.pathname.startsWith("/events") || location.pathname === "/ideathon" || location.pathname === "/she-leads"
                       ? "text-black font-semibold"
@@ -281,7 +281,7 @@ export default function Navbar() {
             <Link
               to="/team"
               onClick={(e) => handleNavClick("/team", e)}
-              className={`px-3 py-1.5 text-xs uppercase tracking-wider transition-colors ${
+              className={`whitespace-nowrap px-2 lg:px-3 py-1.5 text-[11px] lg:text-xs uppercase tracking-wider transition-colors ${
                 isNavbarLight
                   ? location.pathname === "/team" ? "text-black font-semibold" : "text-neutral-600 hover:text-black"
                   : location.pathname === "/team" ? "text-white font-medium" : "text-[#9a9a9a] hover:text-white"
@@ -293,7 +293,7 @@ export default function Navbar() {
             <Link
               to="/faculty"
               onClick={(e) => handleNavClick("/faculty", e)}
-              className={`px-3 py-1.5 text-xs uppercase tracking-wider transition-colors ${
+              className={`whitespace-nowrap px-2 lg:px-3 py-1.5 text-[11px] lg:text-xs uppercase tracking-wider transition-colors ${
                 isNavbarLight
                   ? location.pathname === "/faculty" ? "text-black font-semibold" : "text-neutral-600 hover:text-black"
                   : location.pathname === "/faculty" ? "text-white font-medium" : "text-[#9a9a9a] hover:text-white"
@@ -305,7 +305,7 @@ export default function Navbar() {
             <Link
               to="/gallery"
               onClick={(e) => handleNavClick("/gallery", e)}
-              className={`px-3 py-1.5 text-xs uppercase tracking-wider transition-colors ${
+              className={`whitespace-nowrap px-2 lg:px-3 py-1.5 text-[11px] lg:text-xs uppercase tracking-wider transition-colors ${
                 isNavbarLight
                   ? location.pathname === "/gallery" ? "text-black font-semibold" : "text-neutral-600 hover:text-black"
                   : location.pathname === "/gallery" ? "text-white font-medium" : "text-[#9a9a9a] hover:text-white"
@@ -315,9 +315,21 @@ export default function Navbar() {
             </Link>
 
             <Link
+              to="/archive"
+              onClick={(e) => handleNavClick("/archive", e)}
+              className={`whitespace-nowrap px-2 lg:px-3 py-1.5 text-[11px] lg:text-xs uppercase tracking-wider transition-colors ${
+                isNavbarLight
+                  ? location.pathname === "/archive" ? "text-black font-semibold" : "text-neutral-600 hover:text-black"
+                  : location.pathname === "/archive" ? "text-white font-medium" : "text-[#9a9a9a] hover:text-white"
+              }`}
+            >
+              <ScrambleText text="ARCHIVE" />
+            </Link>
+
+            <Link
               to="/contact"
               onClick={(e) => handleNavClick("/contact", e)}
-              className={`px-3 py-1.5 text-xs uppercase tracking-wider transition-colors ${
+              className={`whitespace-nowrap px-2 lg:px-3 py-1.5 text-[11px] lg:text-xs uppercase tracking-wider transition-colors ${
                 isNavbarLight
                   ? location.pathname === "/contact" ? "text-black font-semibold" : "text-neutral-600 hover:text-black"
                   : location.pathname === "/contact" ? "text-white font-medium" : "text-[#9a9a9a] hover:text-white"
@@ -333,7 +345,7 @@ export default function Navbar() {
             <Link
               to="/team"
               onClick={(e) => handleNavClick("/team", e)}
-              className={`pointer-events-auto group inline-flex items-center justify-center gap-2 h-[48px] sm:h-[52px] px-4 sm:px-6 rounded-full border text-xs font-mono uppercase tracking-wider transition-all duration-200 shadow-sm ${
+              className={`pointer-events-auto whitespace-nowrap group inline-flex items-center justify-center gap-1.5 lg:gap-2 h-[48px] sm:h-[52px] px-3.5 lg:px-6 rounded-full border text-[11px] lg:text-xs font-mono uppercase tracking-wider transition-all duration-200 shadow-sm ${
                 isNavbarLight
                   ? "border-black/20 bg-black text-white hover:bg-neutral-800"
                   : "border-white/20 bg-white text-black hover:bg-[#e6e6e6] shadow-[0_0_20px_rgba(255,255,255,0.15)] font-semibold"
@@ -447,6 +459,13 @@ export default function Navbar() {
               className="text-sm font-medium text-[#9a9a9a] hover:text-white min-h-[44px] flex items-center px-2 rounded-lg hover:bg-white/[0.05] transition-colors"
             >
               Gallery
+            </Link>
+            <Link
+              to="/archive"
+              onClick={(e) => handleNavClick("/archive", e)}
+              className="text-sm font-medium text-[#9a9a9a] hover:text-white min-h-[44px] flex items-center px-2 rounded-lg hover:bg-white/[0.05] transition-colors"
+            >
+              Archive
             </Link>
             <Link
               to="/contact"

@@ -22,6 +22,7 @@ import TeamPage from "@/pages/team/team";
 import FDPDetailsPage from "@/components/sections/events/UpcomingEvents/fdp";
 import IdeathonPage from "@/pages/Ideathon/Ideathon";
 import GalleryPage from "@/pages/gallery/GalleryPage";
+import ArchivePage from "@/pages/archive/ArchivePage";
 import JudgePanel from "@/pages/judge/JudgePanel";
 import SheLeadsPage from "@/pages/sheLeads/SheLeadsPage";
 
@@ -180,6 +181,7 @@ export default function App() {
             />
             <Route path="/team" element={<TeamPage isMobile={isMobile} />} />
             <Route path="/gallery" element={<GalleryPage isMobile={isMobile} />} />
+            <Route path="/archive" element={<ArchivePage isMobile={isMobile} />} />
             <Route path="/contact" element={<ContactPage isMobile={isMobile} />} />
             <Route path="/ideathon" element={<IdeathonPage />} />
             <Route path="/she-leads" element={<SheLeadsPage isMobile={isMobile} />} />

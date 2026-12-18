@@ -172,7 +172,8 @@ router.post("/", async (req, res) => {
 
   // ── 1) Strict FLUX-only guardrail + conversational canned replies ──
   // (mirrors knowledge.ts semantics; zero LLM tokens spent here)
-  const category = classifyQuery(lastUser.content);
+  const priorUserTurns = parsed.data.messages.filter((m) => m.role === "user").length - 1;
+  const category = classifyQuery(lastUser.content, priorUserTurns > 0);
   const canned = cannedResponseFor(category);
   if (canned) {
     if (stream) {

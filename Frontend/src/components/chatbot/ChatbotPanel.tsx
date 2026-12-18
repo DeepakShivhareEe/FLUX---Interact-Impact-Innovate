@@ -266,6 +266,10 @@ export const ChatbotPanel = forwardRef<HTMLDivElement, ChatbotPanelProps>(
           >
             {messages.map((message) => {
               const isUser = message.role === 'user';
+              // Hide empty assistant placeholder while waiting for the first streamed chunk
+              if (!isUser && !message.content && message.status === 'sending') {
+                return null;
+              }
 
               return (
                 <div

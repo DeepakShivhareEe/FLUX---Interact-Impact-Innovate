@@ -191,7 +191,8 @@ async function* sseContentStream(body) {
   let inThink = false;
 
   try {
-    while (true) {
+    let streamDone = false;
+    while (!streamDone) {
       const { done, value } = await reader.read();
       if (done) break;
       buffer += decoder.decode(value, { stream: true });
@@ -202,7 +203,10 @@ async function* sseContentStream(body) {
         buffer = buffer.slice(idx + 1);
         if (!line.startsWith("data:")) continue;
         const payload = line.slice(5).trim();
-        if (payload === "[DONE]") return;
+        if (payload === "[DONE]") {
+          streamDone = true;
+          break;
+        }
 
         let frame;
         try {
@@ -219,7 +223,7 @@ async function* sseContentStream(body) {
         let out = "";
         while (hold.length) {
           if (inThink) {
-            const end = hold.indexOf("</think>");
+            const end = hold.toLowerCase().indexOf("</think>");
             if (end === -1) {
               hold = hold.slice(-8); // keep tail in case the closing tag is split
               break;

@@ -26,6 +26,7 @@ export const ROUTE_LABELS: Record<string, string> = {
   "/team": "LOADING FLUX TALENT CELL",
   "/faculty": "LOADING FACULTY ADVISORY",
   "/gallery": "LOADING PHOTO & MEDIA ARCHIVES",
+  "/archive": "LOADING FLUX ARCHIVE",
   "/contact": "CONNECTING SECURE COMMUNICATION MATRIX",
 };
 

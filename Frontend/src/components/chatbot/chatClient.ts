@@ -41,9 +41,10 @@ export class ChatClient {
   ): Promise<string> {
     const lastUserMsg = [...messages].reverse().find((m) => m.role === 'user');
     const query = lastUserMsg?.content || '';
+    const priorUserTurns = messages.filter((m) => m.role === 'user').length - 1;
 
     // Guardrail: Intercept off-topic queries immediately
-    const category = classifyQuery(query);
+    const category = classifyQuery(query, priorUserTurns > 0);
     if (category === 'OFF_TOPIC') {
       const answer = OFF_TOPIC_RESPONSE;
       if (onChunk) {
@@ -90,8 +91,10 @@ export class ChatClient {
           throw new Error(`HTTP error ${response.status}: ${response.statusText}`);
         }
 
-        // Support Server-Sent Events / Streaming response
-        if (response.body && onChunk) {
+        const contentType = (response.headers.get('content-type') || '').toLowerCase();
+
+        // Support streamed plain-text response (primary /api/chat contract)
+        if (!contentType.includes('application/json') && response.body && onChunk) {
           const reader = response.body.getReader();
           const decoder = new TextDecoder('utf-8');
           let fullText = '';
@@ -100,14 +103,27 @@ export class ChatClient {
             const { done, value } = await reader.read();
             if (done) break;
             const chunk = decoder.decode(value, { stream: true });
-            fullText += chunk;
-            onChunk(chunk);
+            if (chunk) {
+              fullText += chunk;
+              onChunk(chunk);
+            }
+          }
+          const trailing = decoder.decode();
+          if (trailing) {
+            fullText += trailing;
+            onChunk(trailing);
+          }
+          if (!fullText.trim()) {
+            throw new Error('Empty streaming response from chatbot API');
           }
           return fullText;
         }
 
         const data = await response.json();
         const reply = (data.reply || data.content || data.message || '') as string;
+        if (!reply.trim()) {
+          throw new Error('Empty JSON response from chatbot API');
+        }
         if (onChunk && reply) {
           onChunk(reply);
         }

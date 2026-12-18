@@ -801,27 +801,34 @@ const FLUX_EXPLICIT_SIGNALS = [
   /\bsatya\s+prakash\s+yadav\b/i,
   /\bsatvik\s+vats\b/i,
   /\bshwet\s+ketu\b/i,
+  /\bshivam\s+mishra\b/i,
+  /\byashasvi\s+sharma\b/i,
+  /\baviral\s+omar\b/i,
+  /\byashvardhan\s+ojha\b/i,
+  /\bshubham\s+rai\b/i,
+  /\baditya\s+gupta\b/i,
+  /\bkhushi\s+patel\b/i,
 ];
 
 const CLUB_CONTEXT_PATTERNS = [
-  /\b(upcoming\s+)?events\b/i,
-  /\bhackathon(s)?\b/i,
-  /\bbootcamp(s)?\b/i,
-  /\bworkshop(s)?\b/i,
+  /\b(upcoming\s+)?events?\b/i,
+  /\bhackathons?\b/i,
+  /\bbootcamps?\b/i,
+  /\bworkshops?\b/i,
   /\bideation\b/i,
-  /\bhow\s+(can\s+i|to)\s+join\b/i,
-  /\binduction(s)?\b/i,
+  /\bhow\s+(can\s+i|to|do\s+i)\s+join\b/i,
+  /\binductions?\b/i,
   /\brecruitment\b/i,
   /\beligibility\b/i,
   /\bhow\s+to\s+apply\b/i,
   /\bwho\s+can\s+join\b/i,
   /\bcan\s+.*join\b/i,
   /\bjoin\s+(the\s+)?(club|society|team|flux)\b/i,
-  /\bstudent\s+wing(s)?\b/i,
+  /\bstudent\s+wings?\b/i,
   /\bwings?\b/i,
-  /\bfaculty(\s+mentor(s)?)?\b/i,
-  /\bmentor(s)?\b/i,
-  /\bpatron(s)?\b/i,
+  /\bfaculty(\s+mentors?)?\b/i,
+  /\bmentors?\b/i,
+  /\bpatrons?\b/i,
   /\bvice\s+chancellor\b/i,
   /\bvc\s*(ma'?am|mam|sir)?\b/i,
   /\babout\s+(the\s+)?(club|society)\b/i,
@@ -837,12 +844,13 @@ const CLUB_CONTEXT_PATTERNS = [
   /\bclub\s+location\b/i,
   /\bsociety\s+room\b/i,
   /\bdepartment\s+room\b/i,
-  /\bprojects\b/i,
+  /\bprojects?\b/i,
   /\bmechanistic\s+interpretability\b/i,
   /\bregisters?\b/i,
   /\bregistration\b/i,
   /\bresults?\b/i,
   /\bwinners?\b/i,
+  /\bwon\b/i,
   /\brunner\s?up\b/i,
   /\bleaderboard\b/i,
   /\bappreciation\b/i,
@@ -855,6 +863,13 @@ const CLUB_CONTEXT_PATTERNS = [
   /\btimings?\b/i,
   /\bprizes?\b/i,
   /\btroph(y|ies)\b/i,
+  /\btracks?\b/i,
+  /\bvenue\b/i,
+  /\b(entry\s+)?fees?\b/i,
+  /\bguidelines?\b/i,
+  /\brules?\b/i,
+  /\bfaqs?\b/i,
+  /\bcertificates?\b/i,
   /\bproblem\s+statements?\b/i,
   /\bproblem\s+bank\b/i,
   /\bopen\s+innovation\b/i,
@@ -884,7 +899,7 @@ const UNRELATED_TOPIC_PATTERNS = [
   /\b(joke|riddle|funny|meme)\b/i,
   /\b(poem|poetry|story|essay|love\s*letter)\b/i,
   /\b(president\s+of|prime\s+minister\s+of|capital\s+of|currency\s+of)\b/i,
-  /\b(who\s+won|who\s+is\s+the\s+richest|net\s*worth)\b/i,
+  /\b(who\s+is\s+the\s+richest|net\s*worth)\b/i,
   /\b(write\s+(a\s+)?(code|script|program|function|component))\b/i,
   /\b(solve|calculate|equation|integral|derivative|math\s+problem)\b/i,
   /\b(elon\s*musk|trump|modi|biden|putin|gates|jobs|zuckerberg)\b/i,
@@ -893,11 +908,16 @@ const UNRELATED_TOPIC_PATTERNS = [
   /\b(homework|exam|test\s+paper)\b/i,
 ];
 
+const FOLLOWUP_PATTERNS = [
+  /\b(more|else|other|they|them|it|that|this|those|these|details|explain|elaborate)\b/i,
+  /^(when|where|who|how|what|why|which|is\s+it|was\s+it|are\s+there|tell\s+me)\b/i,
+];
+
 /**
  * Classifies a user's query into conversational or topic category.
  * Strictly flags any query not related to FLUX as OFF_TOPIC.
  */
-export function classifyQuery(query: string): QueryCategory {
+export function classifyQuery(query: string, hasPriorContext = false): QueryCategory {
   const q = query.trim();
   const lower = q.toLowerCase();
 
@@ -923,6 +943,14 @@ export function classifyQuery(query: string): QueryCategory {
   // Contextual club question asked within website
   const hasClubContext = CLUB_CONTEXT_PATTERNS.some((p) => p.test(lower));
   if (hasClubContext) {
+    return 'FLUX_TOPIC';
+  }
+
+  // Follow-ups in an active FLUX conversation (e.g., "tell me more", "who else?")
+  if (
+    hasPriorContext &&
+    (lower.split(/\s+/).length <= 8 || FOLLOWUP_PATTERNS.some((p) => p.test(lower)))
+  ) {
     return 'FLUX_TOPIC';
   }
 
